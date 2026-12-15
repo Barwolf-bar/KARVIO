@@ -3,149 +3,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KARVIO – Dein Auto. Dein Service.</title>
+<title>KARVIO – Dein Auto, dein Service</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f5f5;color:#171717}
-header{background:#101010;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
-nav a{color:white;text-decoration:none;margin-left:24px;font-size:14px}
-.hero{background:#111;color:white;padding:85px 8%;text-align:center}
-.hero h1{font-size:clamp(38px,6vw,65px);margin-bottom:18px}
-.hero p{color:#bbb;font-size:18px;line-height:1.6}
-.hero button,.main-button{background:white;color:#111;border:0;padding:15px 25px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:25px}
-section{padding:65px 8%}
-h2{text-align:center;font-size:32px;margin-bottom:15px}
-.subtitle{text-align:center;color:#777;margin-bottom:35px}
-.panel{max-width:750px;margin:auto;background:white;padding:30px;border-radius:13px;box-shadow:0 5px 25px #0000000c}
-label{display:block;font-weight:bold;margin:17px 0 8px}
-select,input,textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:7px;background:white;font-size:15px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
-.service{background:white;padding:25px;border-radius:12px;border:1px solid #eee}
-.service h3{margin-bottom:12px}
-.service p{color:#777;line-height:1.5;font-size:14px}
-.service span{font-size:27px}
-button{transition:.2s}
-button:hover{opacity:.8;transform:translateY(-2px)}
-.dark-button{background:#111;color:white;width:100%;padding:15px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:20px}
-#result{margin-top:20px;padding:15px;background:#eee;border-radius:7px;display:none}
-footer{background:#111;color:#aaa;text-align:center;padding:30px;font-size:13px}
-footer strong{color:white}
-@media(max-width:600px){header{padding:18px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:65px 6%}section{padding:50px 6%}}
+:root {
+  --navy:#24364b;
+  --blue:#355c7d;
+  --turquoise:#35b8ad;
+  --cream:#f3efe6;
+  --white:#ffffff;
+  --text:#263746;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:27px;font-weight:bold}
+.paw {color:var(--turquoise)}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
+}
+.hero {
+  padding:55px 7%;
+  background:linear-gradient(120deg,#24364b,#496b80);
+  color:white;
+  text-align:center;
+}
+.hero h1 {font-size:38px;margin-bottom:12px}
+.hero p {color:#e1e9ee}
+.car-frame {
+  max-width:850px;
+  height:270px;
+  margin:25px auto;
+  border-radius:18px;
+  overflow:hidden;
+  background:#354e62;
+}
+.car-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:opacity 1s;
+}
+button {
+  border:0;
+  padding:14px 20px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:15px;
+  margin:5px;
+}
+.primary {background:var(--turquoise);color:#102f36}
+.secondary {
+  background:transparent;
+  color:white;
+  border:1px solid white;
+}
+section {padding:40px 7%}
+h2 {color:var(--navy)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px;
+}
+.card {
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 3px 12px #24364b12;
+}
+.card h3 {color:var(--navy)}
+.card button {background:var(--navy);color:white}
+input,select {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #ccd3d9;
+  border-radius:9px;
+  background:white;
+  font-size:15px;
+}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#142334b8;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal-box {
+  background:var(--cream);
+  padding:25px;
+  border-radius:18px;
+  width:100%;
+  max-width:470px;
+  max-height:90vh;
+  overflow:auto;
+}
+.modal-box button {width:100%}
+.close {
+  background:#dce4e8!important;
+  color:var(--navy)!important;
+}
+.notice {
+  background:#e4eeed;
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+  line-height:1.5;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+.small {font-size:13px;color:#687987}
+.hidden {display:none}
+#history p {
+  background:white;
+  padding:12px;
+  border-radius:8px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">KARVIO.</div>
-<nav>
-<a href="#fahrzeug">Fahrzeug</a>
-<a href="#services">Services</a>
-<a href="#kontakt">Kontakt</a>
-</nav>
+  <div class="logo">KARVIO <span class="paw">🐾</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#vehicle">Mein Auto</a>
+    <a href="#history">Historie</a>
+  </nav>
 </header>
 
 <div class="hero">
-<h1>Dein Auto.<br>Dein Service.</h1>
-<p>Finde passende Services für dein Fahrzeug.<br>
-Einfach. Übersichtlich. Alles an einem Ort.</p>
-<button onclick="document.getElementById('fahrzeug').scrollIntoView({behavior:'smooth'})">Fahrzeug auswählen →</button>
+  <h1>Schön, dass du da bist.</h1>
+  <p>Für jedes Auto gemacht. Dein Auto, dein Service.</p>
+
+  <div class="car-frame">
+    <img id="carImage"
+    src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200"
+    alt="Auto bei KARVIO">
+  </div>
+
+  <button class="primary" onclick="openModal('carModal')">
+    🚗 Auto hinzufügen
+  </button>
+
+  <button class="secondary" onclick="openModal('skipModal')">
+    Ohne Auto fortfahren
+  </button>
 </div>
-
-<section id="fahrzeug">
-<h2>Finde deinen Service</h2>
-<p class="subtitle">Wähle dein Fahrzeug aus und entdecke passende Leistungen.</p>
-
-<div class="panel">
-<label for="brand">Automarke</label>
-<select id="brand">
-<option value="">Marke auswählen</option>
-<option>BMW</option>
-<option>Mercedes-Benz</option>
-<option>Audi</option>
-<option>Volkswagen</option>
-<option>Opel</option>
-<option>Ford</option>
-<option>Toyota</option>
-<option>Škoda</option>
-<option>Andere</option>
-</select>
-
-<label for="model">Modell</label>
-<input id="model" placeholder="z. B. Golf 8, 320d, A4">
-
-<label for="year">Baujahr</label>
-<input id="year" type="number" placeholder="z. B. 2020">
-
-<button class="dark-button" onclick="findServices()">Passende Services anzeigen</button>
-<div id="result"></div>
-</div>
-</section>
 
 <section id="services">
-<h2>Unsere Services</h2>
-<p class="subtitle">Alles rund um dein Fahrzeug.</p>
-<div class="services">
-<div class="service"><span>🔧</span><h3>Inspektion</h3><p>Regelmäßige Wartung und Fahrzeugkontrolle.</p></div>
-<div class="service"><span>🛞</span><h3>Reifenservice</h3><p>Reifenwechsel und Kontrolle deiner Reifen.</p></div>
-<div class="service"><span>🛢️</span><h3>Ölwechsel</h3><p>Motoröl und Filter wechseln lassen.</p></div>
-<div class="service"><span>🧼</span><h3>Fahrzeugpflege</h3><p>Reinigung und Pflege für dein Auto.</p></div>
-<div class="service"><span>🔋</span><h3>Batteriecheck</h3><p>Batterie prüfen und Zustand kontrollieren.</p></div>
-<div class="service"><span>🛠️</span><h3>Reparaturen</h3><p>Unterstützung bei Reparaturen und Problemen.</p></div>
-</div>
+  <h2>Was bietet KARVIO?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🔧 Wartung</h3>
+      <p>Behalte wichtige Wartungen im Blick.</p>
+    </div>
+    <div class="card">
+      <h3>🛠️ Reparaturen</h3>
+      <p>Dokumentiere deine Reparaturen.</p>
+    </div>
+    <div class="card">
+      <h3>📸 Schäden</h3>
+      <p>Halte Schäden mit Fotos fest.</p>
+    </div>
+    <div class="card">
+      <h3>🐾 KARVIO KI</h3>
+      <p>Unterstützung bei Fragen rund ums Auto.</p>
+    </div>
+  </div>
 </section>
 
-<section id="kontakt">
-<h2>Deine Anfrage</h2>
-<p class="subtitle">Du möchtest mehr erfahren? Sende uns deine Anfrage.</p>
-<div class="panel">
-<label for="name">Dein Name</label>
-<input id="name" placeholder="Vor- und Nachname">
-<label for="email">E-Mail</label>
-<input id="email" type="email" placeholder="deine@email.de">
-<label for="message">Was brauchst du?</label>
-<textarea id="message" rows="4" placeholder="Beschreibe dein Anliegen..."></textarea>
-<button class="dark-button" onclick="sendRequest()">Anfrage vorbereiten</button>
-<div id="requestResult"></div>
-</div>
+<section id="vehicle">
+  <h2>Mein Fahrzeug</h2>
+  <div class="card">
+    <p id="vehicleInfo">Du hast noch kein Fahrzeug hinzugefügt.</p>
+    <button onclick="openModal('carModal')">Fahrzeug hinzufügen / ändern</button>
+  </div>
 </section>
+
+<section id="history">
+  <h2>Meine Fahrzeughistorie</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🔧 Reparatur eintragen</h3>
+      <button onclick="addEntry('Reparatur')">Hinzufügen</button>
+    </div>
+    <div class="card">
+      <h3>⚠️ Schaden dokumentieren</h3>
+      <button onclick="addEntry('Schaden')">Hinzufügen</button>
+    </div>
+    <div class="card">
+      <h3>📅 Wartung eintragen</h3>
+      <button onclick="addEntry('Wartung')">Hinzufügen</button>
+    </div>
+  </div>
+  <h3>Vergangene Einträge</h3>
+  <div id="entries"></div>
+</section>
+
+<!-- Fahrzeugauswahl -->
+<div class="modal" id="carModal">
+ <div class="modal-box">
+  <h2>🚗 Dein Fahrzeug hinzufügen</h2>
+  <p>Wie möchtest du dein Auto anmelden?</p>
+
+  <button class="primary" onclick="showChoice('photo')">
+    📸 Auto fotografieren
+  </button>
+  <button class="primary" onclick="showChoice('document')">
+    📄 Fahrzeugschein scannen
+  </button>
+  <button class="primary" onclick="showChoice('manual')">
+    ✏️ Manuell eintragen
+  </button>
+  <div id="choice"></div>
+  <button class="close" onclick="closeModal('carModal')">
+    Schließen
+  </button>
+ </div>
+</div>
+
+<!-- Ohne Fahrzeug -->
+<div class="modal" id="skipModal">
+ <div class="modal-box">
+  <h2>Kein Problem! 🐾</h2>
+  <p>Ohne Fahrzeugangabe können wir nicht genau wissen, welches Auto du fährst. Deshalb können wir dir möglicherweise nicht alle passenden Wartungen und Services anzeigen.</p>
+  <div class="notice">
+    Du kannst dein Auto jederzeit später hinzufügen.
+  </div>
+  <button class="primary" onclick="closeModal('skipModal')">
+    Trotzdem fortfahren
+  </button>
+  <button class="close" onclick="closeModal('skipModal');openModal('carModal')">
+    Doch Auto hinzufügen
+  </button>
+ </div>
+</div>
 
 <footer>
-<strong>KARVIO.</strong><br><br>
-Deine Plattform rund ums Auto.<br>
-© 2026 KARVIO – Alle Rechte vorbehalten.
+  <h3>KARVIO <span class="paw">🐾</span></h3>
+  <p>Für jedes Auto gemacht.</p>
+  <p class="small">Dein Auto. Dein Service. Deine Entscheidung.</p>
 </footer>
 
 <script>
-function findServices(){
-const brand=document.getElementById('brand').value;
-const model=document.getElementById('model').value;
-const year=document.getElementById('year').value;
-const result=document.getElementById('result');
-if(!brand||!model){
-alert('Bitte wähle eine Marke und gib dein Modell ein.');
-return;
+function openModal(id) {
+ document.getElementById(id).style.display='flex';
 }
-result.style.display='block';
-result.innerHTML='<strong>Dein Fahrzeug:</strong><br>'+brand+' '+model+(year?' ('+year+')':'')+'<br><br>Diese allgemeinen Services könnten interessant sein: Inspektion, Ölwechsel, Reifenservice und Fahrzeugpflege.<br><small>Die Angebote sind noch Beispiele und keine geprüfte Fahrzeugempfehlung.</small>';
+function closeModal(id) {
+ document.getElementById(id).style.display='none';
 }
 
-function sendRequest(){
-const name=document.getElementById('name').value.trim();
-const email=document.getElementById('email').value.trim();
-const message=document.getElementById('message').value.trim();
-const output=document.getElementById('requestResult');
-if(!name||!email||!message){
-alert('Bitte fülle alle Felder aus.');
-return;
+function showChoice(type) {
+ const area=document.getElementById('choice');
+
+ if(type==='photo' || type==='document') {
+   const label=type==='photo'?'Foto deines Autos':'Fahrzeugschein';
+   area.innerHTML=`
+    <div class="notice">
+      <b>${label} auswählen</b>
+      <input type="file" accept="${type==='photo'?'image/*':'.jpg,.jpeg,.png,.pdf'}" id="upload">
+      <p class="small">Die automatische KI-Erkennung wird später angebunden. Deine Datei wird in dieser Version nicht hochgeladen oder analysiert.</p>
+    </div>`;
+ }
+ if(type==='manual') {
+   area.innerHTML=`
+    <h3>Fahrzeugdaten</h3>
+    <input id="brand" placeholder="Automarke">
+    <input id="model" placeholder="Modell">
+    <input id="year" placeholder="Baujahr">
+    <input id="engine" placeholder="Motorisierung (optional)">
+    <select id="fuel">
+      <option value="">Kraftstoff auswählen</option>
+      <option>Benzin</option>
+      <option>Diesel</option>
+      <option>Hybrid</option>
+      <option>Elektro</option>
+      <option>Andere</option>
+    </select>
+    <button class="primary" onclick="saveCar()">Fahrzeug speichern</button>`;
+ }
 }
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-alert('Bitte gib eine gültige E-Mail-Adresse ein.');
-return;
+
+function saveCar() {
+ const brand=document.getElementById('brand').value.trim();
+ const model=document.getElementById('model').value.trim();
+ const year=document.getElementById('year').value.trim();
+ const engine=document.getElementById('engine').value.trim();
+ const fuel=document.getElementById('fuel').value;
+
+ if(!brand || !model) {
+   alert('Bitte Marke und Modell eingeben.');
+   return;
+ }
+
+ const car={brand,model,year,engine,fuel};
+ localStorage.setItem('karvioCar',JSON.stringify(car));
+ displayCar();
+ closeModal('carModal');
 }
-output.style.display='block';
-output.innerHTML='<strong>Vielen Dank, '+name+'!</strong><br>Deine Anfrage wurde hier vorbereitet. Sie wurde noch nicht versendet. Eine echte Übermittlung richten wir später ein.';
+
+function displayCar() {
+ const car=JSON.parse(localStorage.getItem('karvioCar')||'null');
+ if(!car)return;
+ document.getElementById('vehicleInfo').innerHTML=
+  '<b>'+escapeHTML(car.brand)+' '+escapeHTML(car.model)+'</b><br>'+
+  escapeHTML(car.year||'Baujahr unbekannt')+'<br>'+
+  escapeHTML(car.engine||'Motor nicht angegeben')+'<br>'+
+  escapeHTML(car.fuel||'Kraftstoff nicht angegeben');
 }
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function addEntry(type) {
+ const description=prompt('Was möchtest du dokumentieren?');
+ if(!description || !description.trim())return;
+
+ const entries=JSON.parse(localStorage.getItem('karvioEntries')||'[]');
+ entries.unshift({
+  type,
+  description:description.trim(),
+  date:new Date().toLocaleDateString('de-DE')
+ });
+ localStorage.setItem('karvioEntries',JSON.stringify(entries));
+ displayEntries();
+}
+
+function displayEntries() {
+ const entries=JSON.parse(localStorage.getItem('karvioEntries')||'[]');
+ document.getElementById('entries').innerHTML=entries.map(e=>
+  `<p><b>${escapeHTML(e.type)}</b> · ${escapeHTML(e.date)}<br>${escapeHTML(e.description)}</p>`
+ ).join('');
+}
+
+const pictures=[
+ 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200',
+ 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200',
+ 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200'
+];
+
+let pictureIndex=0;
+setInterval(()=>{
+ const img=document.getElementById('carImage');
+ pictureIndex=(pictureIndex+1)%pictures.length;
+ img.style.opacity=0;
+ setTimeout(()=>{
+  img.src=pictures[pictureIndex];
+  img.onload=()=>img.style.opacity=1;
+  img.onerror=()=>img.style.opacity=1;
+ },500);
+},6000);
+
+displayCar();
+displayEntries();
 </script>
 
 </body>
