@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>KARVIO – Reparaturen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 100px;background:#09090d;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e65bcf}
+a{color:#d98aff;text-decoration:none}
+h1{font-size:25px;margin-bottom:8px}
+.sub{color:#aaa;font-size:14px;margin-bottom:22px}
+.card{background:#171720;border:1px solid #633b70;border-radius:19px;padding:17px;margin-bottom:16px;box-shadow:0 0 15px #a855f722}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border-radius:10px;border:1px solid #39313f;background:#0d0d13;color:white;font-size:15px}
+textarea{min-height:75px;resize:vertical}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(100deg,#a84bd9,#e65bcf);color:white;font-weight:bold;margin-top:8px;cursor:pointer}
+.item{background:#20202a;padding:14px;border-radius:12px;margin-top:10px;font-size:13px;color:#bbb}
+.item strong{display:block;color:white;font-size:15px;margin-bottom:6px}
+.delete{background:#39202e;border:1px solid #75415c}
+nav{position:fixed;bottom:0;left:0;right:0;background:#15151d;border-top:1px solid #39313f;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom))}
+nav a{color:#aaa;text-align:center;font-size:11px}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KARVIO <span>🐾</span></div>
+<a href="dashboard.html">← Zurück</a>
+</header>
+
+<h1>Reparaturen & Wartung</h1>
+<p class="sub">Behalte alle Arbeiten an deinem Fahrzeug im Blick.</p>
+
+<div class="card">
+<h2>🛠️ Neue Reparatur eintragen</h2>
+<form id="repairForm">
+<input id="title" placeholder="Was wurde repariert?" required>
+<input id="date" type="date" required>
+<input id="km" type="number" placeholder="Kilometerstand">
+<input id="cost" type="number" step="0.01" placeholder="Kosten in Euro">
+<input id="workshop" placeholder="Werkstatt (optional)">
+<textarea id="notes" placeholder="Weitere Informationen (optional)"></textarea>
+<button type="submit">Reparatur speichern</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📅 Wartung vormerken</h2>
+<form id="maintenanceForm">
+<input id="maintenanceTitle" placeholder="z. B. Ölwechsel, TÜV, Reifen" required>
+<input id="maintenanceDate" type="date">
+<input id="maintenanceKm" type="number" placeholder="Kilometerstand (optional)">
+<button type="submit">Erinnerung speichern</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📋 Meine Reparaturen</h2>
+<div id="repairs"></div>
+</div>
+
+<div class="card">
+<h2>🔔 Meine Wartungen</h2>
+<div id="maintenance"></div>
+</div>
+
+<nav>
+<a href="dashboard.html"><span>⌂</span>Start</a>
+<a href="auto.html"><span>🚘</span>Fahrzeug</a>
+<a href="werkstaetten.html"><span>🔧</span>Service</a>
+<a href="einstellungen.html"><span>⚙️</span>Einstellungen</a>
+</nav>
+
+<script>
+let repairs=JSON.parse(localStorage.getItem("karvioRepairs")||"[]");
+let maintenance=JSON.parse(localStorage.getItem("karvioMaintenance")||"[]");
+
+function save(){
+localStorage.setItem("karvioRepairs",JSON.stringify(repairs));
+localStorage.setItem("karvioMaintenance",JSON.stringify(maintenance));
+}
+
+function showItems(){
+const rep=document.getElementById("repairs");
+const main=document.getElementById("maintenance");
+rep.innerHTML="";
+main.innerHTML="";
+
+if(!repairs.length)rep.textContent="Noch keine Reparaturen eingetragen.";
+repairs.forEach((r,i)=>{
+const div=document.createElement("div");
+div.className="item";
+const strong=document.createElement("strong");
+strong.textContent=r.title;
+div.appendChild(strong);
+const info=document.createElement("span");
+info.textContent="Datum: "+r.date+" · Kilometer: "+(r.km||"–")+" · Kosten: "+(r.cost?Number(r.cost).toFixed(2)+" €":"–")+" · Werkstatt: "+(r.workshop||"–")+(r.notes?" · "+r.notes:"");
+div.appendChild(info);
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="Eintrag löschen";
+del.onclick=()=>{repairs.splice(i,1);save();showItems()};
+div.appendChild(del);
+rep.appendChild(div);
+});
+
+if(!maintenance.length)main.textContent="Noch keine Wartungen vorgemerkt.";
+maintenance.forEach((m,i)=>{
+const div=document.createElement("div");
+div.className="item";
+const strong=document.createElement("strong");
+strong.textContent=m.title;
+div.appendChild(strong);
+const info=document.createElement("span");
+info.textContent="Termin: "+(m.date||"Noch offen")+" · Kilometer: "+(m.km||"–");
+div.appendChild(info);
+const del=document.createElement("button");
+del.className="delete";
+del.textContent="Erinnerung löschen";
+del.onclick=()=>{maintenance.splice(i,1);save();showItems()};
+div.appendChild(del);
+main.appendChild(div);
+});
+}
+
+document.getElementById("repairForm").addEventListener("submit",e=>{
+e.preventDefault();
+repairs.unshift({
+title:title.value,date:date.value,km:km.value,
+cost:cost.value,workshop:workshop.value,notes:notes.value
+});
+save();showItems();e.target.reset();
+});
+
+document.getElementById("maintenanceForm").addEventListener("submit",e=>{
+e.preventDefault();
+maintenance.unshift({
+title:maintenanceTitle.value,
+date:maintenanceDate.value,
+km:maintenanceKm.value
+});
+save();showItems();e.target.reset();
+});
+
+showItems();
+</script>
+</body>
+</html>
