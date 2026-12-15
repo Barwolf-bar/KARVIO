@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>KARVIO – Werkstätten</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 100px;background:#09090d;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e65bcf}
+a{color:#d98aff;text-decoration:none}
+h1{font-size:25px;margin-bottom:8px}
+.sub{color:#aaa;font-size:14px;margin-bottom:22px}
+.card{background:#171720;border:1px solid #633b70;border-radius:19px;padding:17px;margin-bottom:16px;box-shadow:0 0 15px #a855f722}
+input,select{width:100%;padding:14px;margin:7px 0 12px;border-radius:10px;border:1px solid #39313f;background:#0d0d13;color:white;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(100deg,#a84bd9,#e65bcf);color:white;font-weight:bold;margin-top:8px;cursor:pointer}
+.secondary{background:#292530;border:1px solid #633b70}
+.result{padding:14px;background:#20202a;border-radius:12px;margin-top:10px;font-size:13px;color:#bbb}
+.result strong{color:white;display:block;font-size:15px;margin-bottom:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#15151d;border-top:1px solid #39313f;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom))}
+nav a{color:#aaa;text-align:center;font-size:11px}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KARVIO <span>🐾</span></div>
+<a href="dashboard.html">← Zurück</a>
+</header>
+
+<h1>Werkstätten</h1>
+<p class="sub">Finde den passenden Service für dein Fahrzeug.</p>
+
+<div class="card">
+<h2>🔍 Werkstatt suchen</h2>
+<input id="search" placeholder="Werkstatt oder Ort eingeben">
+<select id="kind">
+<option value="">Was brauchst du?</option>
+<option>Allgemeine Reparatur</option>
+<option>Inspektion</option>
+<option>Reifenwechsel</option>
+<option>Bremsen</option>
+<option>Karosserie und Lack</option>
+<option>Motorradwerkstatt</option>
+<option>Elektroauto-Service</option>
+</select>
+<button onclick="searchWorkshops()">Werkstätten suchen</button>
+</div>
+
+<div class="card">
+<h2>📍 Werkstätten in deiner Nähe</h2>
+<p style="color:#aaa;font-size:13px;margin:10px 0">Erlaube deinen Standort, um Werkstätten in der Umgebung zu finden.</p>
+<button onclick="nearby()">Standort freigeben und suchen</button>
+<div id="status" class="result">Noch keine Suche gestartet.</div>
+</div>
+
+<div class="card">
+<h2>🧰 So funktioniert KARVIO</h2>
+<div class="result">
+<strong>1. Suche starten</strong>
+Wähle die gewünschte Reparatur oder den Service.
+</div>
+<div class="result">
+<strong>2. Werkstatt auswählen</strong>
+Sieh dir passende Ergebnisse auf der Karte an.
+</div>
+<div class="result">
+<strong>3. Kontakt aufnehmen</strong>
+Frage direkt bei der Werkstatt nach einem Termin.
+</div>
+</div>
+
+<nav>
+<a href="dashboard.html"><span>⌂</span>Start</a>
+<a href="auto.html"><span>🚘</span>Fahrzeug</a>
+<a href="werkstaetten.html"><span>🔧</span>Service</a>
+<a href="einstellungen.html"><span>⚙️</span>Einstellungen</a>
+</nav>
+
+<script>
+function searchWorkshops(){
+const query=document.getElementById("search").value.trim();
+const kind=document.getElementById("kind").value;
+if(!query && !kind){
+document.getElementById("status").textContent="Bitte gib einen Ort oder eine Reparaturart ein.";
+return;
+}
+let term=[kind,query,"Werkstatt"].filter(Boolean).join(" ");
+window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(term),"_blank");
+document.getElementById("status").textContent="Die Werkstattsuche wurde in Google Maps geöffnet.";
+}
+function nearby(){
+const status=document.getElementById("status");
+if(!navigator.geolocation){
+status.textContent="Standort wird von deinem Browser nicht unterstützt.";
+return;
+}
+status.textContent="Standort wird gesucht...";
+navigator.geolocation.getCurrentPosition(pos=>{
+const q=pos.coords.latitude+","+pos.coords.longitude+" Werkstatt";
+window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q),"_blank");
+status.textContent="Deine Umgebung wurde in Google Maps geöffnet.";
+},()=>{
+status.textContent="Standort nicht freigegeben. Bitte erlaube den Zugriff.";
+});
+}
+</script>
+</body>
+</html>
