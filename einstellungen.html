@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>KARVIO – Einstellungen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 100px;background:#09090d;color:white;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e65bcf}
+a{color:#d98aff;text-decoration:none}
+h1{font-size:25px;margin-bottom:8px}
+.sub{color:#aaa;font-size:14px;margin-bottom:22px}
+.card{background:#171720;border:1px solid #633b70;border-radius:19px;padding:17px;margin-bottom:16px;box-shadow:0 0 15px #a855f722}
+.themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.theme{border:1px solid #444;border-radius:13px;padding:14px;background:#20202a;color:white;text-align:left;cursor:pointer}
+.theme strong{display:block;margin-bottom:7px}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px}
+button{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(100deg,#a84bd9,#e65bcf);color:white;font-weight:bold;margin-top:8px;cursor:pointer}
+.secondary{background:#292530;border:1px solid #633b70}
+.info{color:#aaa;font-size:13px;margin-top:10px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#15151d;border-top:1px solid #39313f;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom))}
+nav a{color:#aaa;text-align:center;font-size:11px}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KARVIO <span>🐾</span></div>
+<a href="dashboard.html">← Zurück</a>
+</header>
+
+<h1>Einstellungen</h1>
+<p class="sub">Gestalte dein KARVIO-Erlebnis.</p>
+
+<div class="card">
+<h2>🎨 Design auswählen</h2>
+<p class="info">Wähle deine Lieblingsfarben.</p>
+<div class="themeGrid">
+<button class="theme" onclick="setTheme('dark')">
+<strong>Mitternacht</strong>
+<span class="dot" style="background:#09090d"></span>
+<span class="dot" style="background:#e65bcf"></span>
+<span class="dot" style="background:#a855f7"></span>
+</button>
+<button class="theme" onclick="setTheme('green')">
+<strong>Natur</strong>
+<span class="dot" style="background:#14231b"></span>
+<span class="dot" style="background:#8cba91"></span>
+<span class="dot" style="background:#e4d9b8"></span>
+</button>
+<button class="theme" onclick="setTheme('blue')">
+<strong>Ozean</strong>
+<span class="dot" style="background:#101d31"></span>
+<span class="dot" style="background:#398be8"></span>
+<span class="dot" style="background:#76d4e5"></span>
+</button>
+<button class="theme" onclick="setTheme('purple')">
+<strong>Violett</strong>
+<span class="dot" style="background:#20132d"></span>
+<span class="dot" style="background:#a855f7"></span>
+<span class="dot" style="background:#ed62d5"></span>
+</button>
+</div>
+<p class="info" id="themeStatus">Aktuelles Design: Mitternacht</p>
+</div>
+
+<div class="card">
+<h2>🔔 Erinnerungen</h2>
+<p class="info">Später kannst du hier Wartungs- und TÜV-Erinnerungen verwalten.</p>
+</div>
+
+<div class="card">
+<h2>👤 Konto</h2>
+<p class="info">Deine Anmeldung läuft über deine E-Mail-Adresse.</p>
+<button class="secondary" onclick="logout()">Abmelden</button>
+</div>
+
+<div class="card">
+<h2>🐾 Über KARVIO</h2>
+<p class="info">Dein Fahrzeug. Dein Service.<br>Eine Plattform für deine Fahrzeuge.</p>
+<p class="info">Version 1.0</p>
+</div>
+
+<nav>
+<a href="dashboard.html"><span>⌂</span>Start</a>
+<a href="auto.html"><span>🚘</span>Fahrzeug</a>
+<a href="werkstaetten.html"><span>🔧</span>Service</a>
+<a href="einstellungen.html"><span>⚙️</span>Einstellungen</a>
+</nav>
+
+<script>
+const themes={
+dark:{bg:"#09090d",card:"#171720",accent:"#e65bcf",border:"#633b70",name:"Mitternacht"},
+green:{bg:"#101b15",card:"#1c2b22",accent:"#8cba91",border:"#55785c",name:"Natur"},
+blue:{bg:"#101827",card:"#19283b",accent:"#398be8",border:"#426c9c",name:"Ozean"},
+purple:{bg:"#170f20",card:"#24172e",accent:"#a855f7",border:"#75469b",name:"Violett"}
+};
+
+function setTheme(name){
+const t=themes[name];
+document.body.style.background=t.bg;
+document.querySelectorAll(".card").forEach(el=>{
+el.style.background=t.card;
+el.style.borderColor=t.border;
+});
+document.querySelector(".logo span").style.color=t.accent;
+document.getElementById("themeStatus").textContent="Aktuelles Design: "+t.name;
+localStorage.setItem("karvioTheme",name);
+}
+
+const saved=localStorage.getItem("karvioTheme");
+if(saved && themes[saved])setTheme(saved);
+
+function logout(){
+const url="DEINE_SUPABASE_URL";
+const key="DEIN_PUBLISHABLE_KEY";
+if(!window.supabase){
+location.href="index.html";
+return;
+}
+const client=window.supabase.createClient(url,key);
+client.auth.signOut().then(()=>location.href="index.html");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</body>
+</html>
