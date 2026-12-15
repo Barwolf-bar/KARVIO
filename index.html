@@ -3,398 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
 <title>KARVIO – Dein Fahrzeug. Dein Service.</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#09090d;
+color:white;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #172b28;
-  color: #fff;
-  min-height: 100vh;
+.container{width:100%;max-width:390px}
+.logo{
+text-align:center;
+font-size:38px;
+font-weight:900;
+letter-spacing:3px;
+margin-bottom:8px;
 }
-
-.hero {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  overflow: hidden;
+.logo span{color:#ed62d5}
+.paw{color:#a76cff}
+.subtitle{text-align:center;color:#aaa;margin-bottom:28px}
+.panel{
+background:#15151d;
+border:1px solid #633b70;
+border-radius:24px;
+padding:25px 20px;
+box-shadow:0 0 25px #a33b9c22;
 }
-
-.background {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+h2{text-align:center;margin-bottom:20px}
+input{
+width:100%;
+padding:15px;
+margin-bottom:13px;
+border-radius:12px;
+border:1px solid #343440;
+background:#0d0d13;
+color:white;
+font-size:16px;
 }
-
-.background img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 2.5s ease-in-out;
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
+background:linear-gradient(100deg,#a84bd9,#ed62c6);
+color:white;
+font-size:16px;
+font-weight:bold;
+margin-top:8px;
+cursor:pointer;
 }
-
-.background img.active {
-  opacity: 1;
+.secondary{
+background:#252530;
+border:1px solid #444;
 }
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    rgba(10,25,22,.35),
-    rgba(10,25,22,.72)
-  );
-  z-index: 1;
+.switch{
+text-align:center;
+color:#bbb;
+margin-top:20px;
+font-size:14px;
 }
-
-.content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 430px;
-  text-align: center;
+.switch a,.forgot{
+color:#e77bd8;
+cursor:pointer;
+text-decoration:none;
 }
-
-.logo {
-  font-size: 39px;
-  letter-spacing: 5px;
-  font-weight: bold;
-  margin-bottom: 12px;
+.forgot{
+display:block;
+text-align:center;
+margin-top:17px;
+font-size:14px;
 }
-
-.logo span {
-  color: #c3d6b7;
+#message{
+text-align:center;
+margin-top:15px;
+font-size:14px;
+color:#e77bd8;
 }
-
-.subtitle {
-  font-size: 17px;
-  margin-bottom: 25px;
-  color: #f0eee5;
-}
-
-.panel {
-  background: rgba(248,246,236,.96);
-  color: #203b33;
-  padding: 27px;
-  border-radius: 20px;
-  box-shadow: 0 15px 50px rgba(0,0,0,.3);
-  text-align: left;
-}
-
-.panel h2 {
-  text-align: center;
-  margin-bottom: 9px;
-}
-
-.description {
-  text-align: center;
-  font-size: 14px;
-  margin-bottom: 20px;
-  color: #64736a;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 13px;
-  border: 1px solid #d5dbd1;
-  border-radius: 10px;
-  font-size: 15px;
-  background: white;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #315b4b;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 5px;
-}
-
-button:hover {
-  background: #244738;
-}
-
-.secondary {
-  background: transparent;
-  color: #315b4b;
-  font-size: 14px;
-  margin-top: 10px;
-}
-
-.secondary:hover {
-  background: #e9eee6;
-}
-
-#message {
-  text-align: center;
-  font-size: 14px;
-  margin-top: 15px;
-  color: #315b4b;
-  overflow-wrap: anywhere;
-}
-
-#dashboard {
-  display: none;
-  text-align: center;
-}
-
-#dashboard p {
-  margin: 15px 0;
-  color: #53675c;
-}
-
-.footer {
-  margin-top: 22px;
-  font-size: 12px;
-  color: #e4e9df;
-}
-
-@media(max-width:480px) {
-  .logo { font-size: 32px; }
-  .panel { padding: 22px; }
+.hidden{display:none}
+footer{
+text-align:center;
+color:#666;
+font-size:12px;
+margin-top:22px;
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<section class="hero">
+<div class="logo">KARVIO <span class="paw">🐾</span></div>
+<p class="subtitle">Dein Fahrzeug. Dein Service.</p>
 
-  <div class="background">
-    <img class="active"
-      src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800"
-      alt="Bergsee">
-    <img
-      src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800"
-      alt="Auto">
-    <img
-      src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1800"
-      alt="Motorrad">
-    <img
-      src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1800"
-      alt="LKW">
-    <img
-      src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1800"
-      alt="Elektroauto">
-  </div>
+<div class="panel" id="loginPanel">
+<h2>Willkommen zurück</h2>
 
-  <div class="overlay"></div>
+<input id="loginEmail" type="email" placeholder="E-Mail-Adresse">
+<input id="loginPassword" type="password" placeholder="Passwort">
 
-  <main class="content">
+<button onclick="login()">Anmelden</button>
 
-    <div class="logo">KARVIO <span>🐾</span></div>
+<a class="forgot" onclick="resetPassword()">Passwort vergessen?</a>
 
-    <p class="subtitle">
-      Schön, dass du da bist.<br>
-      Dein Fahrzeug. Dein Service.
-    </p>
+<div class="switch">
+Noch kein Konto?
+<a onclick="showRegister()">Jetzt registrieren</a>
+</div>
+</div>
 
-    <div class="panel">
+<div class="panel hidden" id="registerPanel">
+<h2>Konto erstellen</h2>
 
-      <div id="authArea">
-        <h2 id="formTitle">Willkommen bei KARVIO</h2>
+<input id="registerEmail" type="email" placeholder="E-Mail-Adresse">
+<input id="registerPassword" type="password" placeholder="Passwort (mind. 8 Zeichen)">
 
-        <p class="description" id="formDescription">
-          Melde dich an oder erstelle dein Konto.
-        </p>
+<button onclick="register()">Konto erstellen</button>
 
-        <form id="authForm">
-          <input
-            id="email"
-            type="email"
-            placeholder="E-Mail-Adresse"
-            autocomplete="email"
-            required>
+<div class="switch">
+Schon registriert?
+<a onclick="showLogin()">Zur Anmeldung</a>
+</div>
+</div>
 
-          <input
-            id="password"
-            type="password"
-            placeholder="Passwort"
-            autocomplete="current-password"
-            required>
+<p id="message"></p>
 
-          <button type="submit" id="submitButton">
-            Anmelden
-          </button>
-        </form>
-
-        <button class="secondary" id="registerButton">
-          Neues Konto erstellen
-        </button>
-
-        <button class="secondary" id="resetButton">
-          Passwort vergessen?
-        </button>
-
-        <p id="message"></p>
-      </div>
-
-      <div id="dashboard">
-        <h2>Willkommen bei KARVIO! 🐾</h2>
-        <p id="userEmail"></p>
-        <p>Dein persönlicher Fahrzeugbereich wartet auf dich.</p>
-        <button id="logoutButton">Abmelden</button>
-      </div>
-
-    </div>
-
-    <div class="footer">
-      KARVIO – Für jedes Fahrzeug gemacht.
-    </div>
-
-  </main>
-</section>
+<footer>© 2026 KARVIO · Alle Rechte vorbehalten</footer>
+</div>
 
 <script>
-// SUPABASE VERBINDUNG
-const SUPABASE_URL = "https://obqhuzpnbkebsmcgfkpb.supabase.co";
-const SUPABASE_KEY = "DEIN_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://obqhuzpnbkebsmcgfkpb.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_bMrwktGoGkTDo0GwOk9fdQ_j8VFtpbi";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
-// BILDERWECHSEL
-const pictures = document.querySelectorAll(".background img");
-let currentPicture = 0;
-
-setInterval(() => {
-  pictures[currentPicture].classList.remove("active");
-  currentPicture = (currentPicture + 1) % pictures.length;
-  pictures[currentPicture].classList.add("active");
-}, 7000);
-
-// ANMELDUNG
-const authForm = document.getElementById("authForm");
-const message = document.getElementById("message");
-const registerButton = document.getElementById("registerButton");
-const resetButton = document.getElementById("resetButton");
-
-let mode = "login";
-
-function showMessage(text) {
-  message.textContent = text;
+function showMessage(text){
+document.getElementById("message").textContent=text;
 }
 
-registerButton.addEventListener("click", () => {
-  mode = mode === "login" ? "register" : "login";
-
-  document.getElementById("formTitle").textContent =
-    mode === "register" ? "Konto erstellen" : "Willkommen bei KARVIO";
-
-  document.getElementById("submitButton").textContent =
-    mode === "register" ? "Registrieren" : "Anmelden";
-
-  registerButton.textContent =
-    mode === "register" ? "Zurück zur Anmeldung" : "Neues Konto erstellen";
-
-  showMessage("");
-});
-
-authForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  showMessage("Bitte warten ...");
-
-  let result;
-
-  if (mode === "register") {
-    result = await supabaseClient.auth.signUp({
-      email,
-      password
-    });
-  } else {
-    result = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-  }
-
-  if (result.error) {
-    showMessage(result.error.message);
-    return;
-  }
-
-  if (mode === "register" && !result.data.session) {
-    showMessage("Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.");
-    return;
-  }
-
-  showMessage("Anmeldung erfolgreich!");
-});
-
-// PASSWORT ZURÜCKSETZEN
-resetButton.addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-
-  if (!email) {
-    showMessage("Bitte gib zuerst deine E-Mail-Adresse ein.");
-    return;
-  }
-
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(
-    email,
-    { redirectTo: window.location.origin + window.location.pathname }
-  );
-
-  showMessage(error
-    ? error.message
-    : "Wir haben dir eine E-Mail zum Zurücksetzen geschickt.");
-});
-
-// ANMELDESTATUS
-async function updateLoginStatus(session) {
-  const loggedIn = !!session;
-
-  document.getElementById("authArea").style.display =
-    loggedIn ? "none" : "block";
-
-  document.getElementById("dashboard").style.display =
-    loggedIn ? "block" : "none";
-
-  if (session) {
-    document.getElementById("userEmail").textContent =
-      session.user.email;
-  }
+function showRegister(){
+document.getElementById("loginPanel").classList.add("hidden");
+document.getElementById("registerPanel").classList.remove("hidden");
+showMessage("");
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  updateLoginStatus(session);
+function showLogin(){
+document.getElementById("registerPanel").classList.add("hidden");
+document.getElementById("loginPanel").classList.remove("hidden");
+showMessage("");
+}
+
+async function register(){
+const email=document.getElementById("registerEmail").value.trim();
+const password=document.getElementById("registerPassword").value;
+
+if(!email || password.length<8){
+showMessage("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
+return;
+}
+
+const {error}=await supabaseClient.auth.signUp({email,password});
+
+if(error){
+showMessage(error.message);
+}else{
+showMessage("Bitte prüfe deine E-Mails und bestätige deine Anmeldung.");
+}
+}
+
+async function login(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+
+if(!email || !password){
+showMessage("Bitte E-Mail und Passwort eingeben.");
+return;
+}
+
+const {error}=await supabaseClient.auth.signInWithPassword({
+email,password
 });
 
-supabaseClient.auth.getSession().then(({ data }) => {
-  updateLoginStatus(data.session);
+if(error){
+showMessage(error.message);
+}else{
+window.location.href="dashboard.html";
+}
+}
+
+async function resetPassword(){
+const email=document.getElementById("loginEmail").value.trim();
+
+if(!email){
+showMessage("Bitte zuerst deine E-Mail-Adresse eingeben.");
+return;
+}
+
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin
 });
 
-// ABMELDEN
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  showMessage(error ? error.message : "Du wurdest abgemeldet.");
+showMessage(error ? error.message : "Wir haben dir eine E-Mail geschickt.");
+}
+
+supabaseClient.auth.getSession().then(({data})=>{
+if(data.session){
+window.location.href="dashboard.html";
+}
 });
 </script>
-
 </body>
 </html>
