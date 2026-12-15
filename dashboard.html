@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARVIO – Dein Fahrzeug. Dein Service.</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#101010;color:white;
+  font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#a855f7}
+.subtitle{color:#aaa;font-size:13px;margin-top:5px}
+h1{font-size:28px;margin-top:35px}
+.hero,.location,.tile,.assistant{
+  background:#202020;border:1px solid #444;
+  border-radius:18px;padding:18px;margin-top:18px;
+}
+.hero{background:linear-gradient(120deg,#292929,#111)}
+button{
+  background:#a855f7;color:white;border:0;
+  border-radius:12px;padding:13px 17px;
+  font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.location p{color:#bbb}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-top:18px;
+}
+.tile{min-height:120px;margin:0;cursor:pointer}
+.tile .symbol{font-size:27px}
+.tile h3{margin:12px 0 5px}
+.tile p{margin:0;color:#aaa;font-size:13px}
+#result{color:#d8b4fe;font-size:14px;overflow-wrap:anywhere}
+.assistant{
+  border:1px solid #a855f7;
+  display:flex;align-items:center;gap:12px;
+}
+.paw{
+  position:fixed;right:22px;bottom:25px;
+  width:70px;height:70px;border-radius:50%;
+  background:#8b2be2;border:2px solid #d8b4fe;
+  box-shadow:0 0 22px #a855f7;
+  display:flex;align-items:center;justify-content:center;
+  font-size:35px;cursor:grab;z-index:10;
+  touch-action:none;
+}
+.paw small{
+  position:absolute;bottom:-5px;right:-5px;
+  background:#111;border:1px solid #c084fc;
+  border-radius:10px;padding:3px 7px;font-size:11px;
+}
+#chat{
+  display:none;position:fixed;right:15px;bottom:110px;
+  width:min(320px,calc(100% - 30px));
+  background:#222;border:1px solid #a855f7;
+  border-radius:18px;padding:18px;z-index:11;
+}
+#chat p{color:#ccc}
+footer{text-align:center;color:#777;margin:35px 0 80px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">🐾 KARVIO<span>.</span></div>
+    <div class="subtitle">Dein Fahrzeug. Dein Service.</div>
+  </div>
+  <div>☰</div>
+</header>
+
+<section class="hero">
+  <h1>Willkommen bei KARVIO!</h1>
+  <p>Dein smarter Begleiter für unterwegs.</p>
+</section>
+
+<section class="location">
+  <h3>📍 Mein Standort</h3>
+  <p>Finde Tankstellen, Ladestationen und Hilfe in deiner Nähe.</p>
+  <button onclick="getLocation()">Standort ermitteln</button>
+  <p id="result">Noch kein Standort ermittelt.</p>
+  <p id="mapLink"></p>
+</section>
+
+<div class="grid">
+  <div class="tile"><div class="symbol">🚘</div><h3>Meine Fahrzeuge</h3><p>Auto & Motorrad</p></div>
+  <div class="tile"><div class="symbol">⛽</div><h3>Tankstellen</h3><p>Tanken & Laden</p></div>
+  <div class="tile"><div class="symbol">🔧</div><h3>Reparaturen</h3><p>Service & Wartung</p></div>
+  <div class="tile"><div class="symbol">🛟</div><h3>Pannenhilfe</h3><p>Unfall & Abschleppen</p></div>
+  <div class="tile"><div class="symbol">📋</div><h3>Fahrzeughistorie</h3><p>Deine Fahrzeugdaten</p></div>
+  <div class="tile"><div class="symbol">⚙️</div><h3>Einstellungen</h3><p>Farben & Design</p></div>
+</div>
+
+<div class="assistant">
+  <div style="font-size:28px">🐾</div>
+  <div><b>Deine KARVIO KI</b><br><span style="color:#bbb">Frag mich rund um dein Fahrzeug.</span></div>
+</div>
+
+<div class="paw" id="paw" onclick="toggleChat()">🐾<small>KI</small></div>
+
+<div id="chat">
+  <h3>💜 KARVIO KI</h3>
+  <p>Hallo! Ich bin dein Fahrzeug-Assistent.</p>
+  <p>Die KI-Unterhaltung wird später mit einem echten KI-Dienst verbunden.</p>
+  <button onclick="toggleChat()">Schließen</button>
+</div>
+
+<footer>KARVIO · Intelligent. Sicher. Immer für dich da.</footer>
+
+<script>
+function getLocation(){
+  const result=document.getElementById("result");
+  const map=document.getElementById("mapLink");
+  if(!navigator.geolocation){
+    result.textContent="Dein Browser unterstützt keine Standortermittlung.";
+    return;
+  }
+  result.textContent="Standort wird gesucht...";
+  map.innerHTML="";
+  navigator.geolocation.getCurrentPosition(
+    position=>{
+      const lat=position.coords.latitude;
+      const lon=position.coords.longitude;
+      result.textContent="Standort erfolgreich ermittelt.";
+      const link=document.createElement("a");
+      link.href="https://www.google.com/maps?q="+lat+","+lon;
+      link.target="_blank";
+      link.rel="noopener";
+      link.style.color="#c084fc";
+      link.textContent="Standort auf Karte öffnen";
+      map.appendChild(link);
+    },
+    ()=>{result.textContent="Standort nicht freigegeben oder nicht verfügbar.";}
+  );
+}
+function toggleChat(){
+  const chat=document.getElementById("chat");
+  chat.style.display=chat.style.display==="block"?"none":"block";
+}
+const paw=document.getElementById("paw");
+let dragging=false,moved=false,offsetX=0,offsetY=0;
+paw.addEventListener("pointerdown",e=>{
+  dragging=true;moved=false;
+  const r=paw.getBoundingClientRect();
+  offsetX=e.clientX-r.left;offsetY=e.clientY-r.top;
+  paw.setPointerCapture(e.pointerId);
+});
+paw.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  moved=true;
+  paw.style.left=(e.clientX-offsetX)+"px";
+  paw.style.top=(e.clientY-offsetY)+"px";
+  paw.style.right="auto";paw.style.bottom="auto";
+});
+paw.addEventListener("pointerup",()=>{
+  dragging=false;
+  if(moved)paw.onclick=null;
+});
+</script>
+</body>
+</html>
