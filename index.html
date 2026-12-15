@@ -3,396 +3,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KARVIO – Dein Auto, dein Service</title>
+<title>KARVIO – Dein Fahrzeug. Dein Service.</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --navy:#24364b;
-  --blue:#355c7d;
-  --turquoise:#35b8ad;
-  --cream:#f3efe6;
-  --white:#ffffff;
-  --text:#263746;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-* {box-sizing:border-box}
+
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--text);
+  font-family: Arial, sans-serif;
+  background: #172b28;
+  color: #fff;
+  min-height: 100vh;
 }
-header {
-  background:var(--navy);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo {font-size:27px;font-weight:bold}
-.paw {color:var(--turquoise)}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin-left:18px;
-  font-size:14px;
-}
+
 .hero {
-  padding:55px 7%;
-  background:linear-gradient(120deg,#24364b,#496b80);
-  color:white;
-  text-align:center;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  overflow: hidden;
 }
-.hero h1 {font-size:38px;margin-bottom:12px}
-.hero p {color:#e1e9ee}
-.car-frame {
-  max-width:850px;
-  height:270px;
-  margin:25px auto;
-  border-radius:18px;
-  overflow:hidden;
-  background:#354e62;
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
-.car-frame img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:opacity 1s;
+
+.background img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
 }
+
+.background img.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(10,25,22,.35),
+    rgba(10,25,22,.72)
+  );
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 39px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.logo span {
+  color: #c3d6b7;
+}
+
+.subtitle {
+  font-size: 17px;
+  margin-bottom: 25px;
+  color: #f0eee5;
+}
+
+.panel {
+  background: rgba(248,246,236,.96);
+  color: #203b33;
+  padding: 27px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+  text-align: left;
+}
+
+.panel h2 {
+  text-align: center;
+  margin-bottom: 9px;
+}
+
+.description {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #64736a;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 13px;
+  border: 1px solid #d5dbd1;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+}
+
 button {
-  border:0;
-  padding:14px 20px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:15px;
-  margin:5px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #315b4b;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
 }
-.primary {background:var(--turquoise);color:#102f36}
+
+button:hover {
+  background: #244738;
+}
+
 .secondary {
-  background:transparent;
-  color:white;
-  border:1px solid white;
+  background: transparent;
+  color: #315b4b;
+  font-size: 14px;
+  margin-top: 10px;
 }
-section {padding:40px 7%}
-h2 {color:var(--navy)}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:17px;
+
+.secondary:hover {
+  background: #e9eee6;
 }
-.card {
-  background:white;
-  border-radius:15px;
-  padding:22px;
-  box-shadow:0 3px 12px #24364b12;
+
+#message {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 15px;
+  color: #315b4b;
+  overflow-wrap: anywhere;
 }
-.card h3 {color:var(--navy)}
-.card button {background:var(--navy);color:white}
-input,select {
-  display:block;
-  width:100%;
-  padding:13px;
-  margin:10px 0;
-  border:1px solid #ccd3d9;
-  border-radius:9px;
-  background:white;
-  font-size:15px;
+
+#dashboard {
+  display: none;
+  text-align: center;
 }
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#142334b8;
-  z-index:10;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+
+#dashboard p {
+  margin: 15px 0;
+  color: #53675c;
 }
-.modal-box {
-  background:var(--cream);
-  padding:25px;
-  border-radius:18px;
-  width:100%;
-  max-width:470px;
-  max-height:90vh;
-  overflow:auto;
+
+.footer {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #e4e9df;
 }
-.modal-box button {width:100%}
-.close {
-  background:#dce4e8!important;
-  color:var(--navy)!important;
-}
-.notice {
-  background:#e4eeed;
-  padding:15px;
-  border-radius:10px;
-  margin:15px 0;
-  line-height:1.5;
-}
-footer {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:25px;
-}
-.small {font-size:13px;color:#687987}
-.hidden {display:none}
-#history p {
-  background:white;
-  padding:12px;
-  border-radius:8px;
+
+@media(max-width:480px) {
+  .logo { font-size: 32px; }
+  .panel { padding: 22px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">KARVIO <span class="paw">🐾</span></div>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#vehicle">Mein Auto</a>
-    <a href="#history">Historie</a>
-  </nav>
-</header>
+<section class="hero">
 
-<div class="hero">
-  <h1>Schön, dass du da bist.</h1>
-  <p>Für jedes Auto gemacht. Dein Auto, dein Service.</p>
-
-  <div class="car-frame">
-    <img id="carImage"
-    src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200"
-    alt="Auto bei KARVIO">
+  <div class="background">
+    <img class="active"
+      src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800"
+      alt="Bergsee">
+    <img
+      src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800"
+      alt="Auto">
+    <img
+      src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1800"
+      alt="Motorrad">
+    <img
+      src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1800"
+      alt="LKW">
+    <img
+      src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1800"
+      alt="Elektroauto">
   </div>
 
-  <button class="primary" onclick="openModal('carModal')">
-    🚗 Auto hinzufügen
-  </button>
+  <div class="overlay"></div>
 
-  <button class="secondary" onclick="openModal('skipModal')">
-    Ohne Auto fortfahren
-  </button>
-</div>
+  <main class="content">
 
-<section id="services">
-  <h2>Was bietet KARVIO?</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🔧 Wartung</h3>
-      <p>Behalte wichtige Wartungen im Blick.</p>
+    <div class="logo">KARVIO <span>🐾</span></div>
+
+    <p class="subtitle">
+      Schön, dass du da bist.<br>
+      Dein Fahrzeug. Dein Service.
+    </p>
+
+    <div class="panel">
+
+      <div id="authArea">
+        <h2 id="formTitle">Willkommen bei KARVIO</h2>
+
+        <p class="description" id="formDescription">
+          Melde dich an oder erstelle dein Konto.
+        </p>
+
+        <form id="authForm">
+          <input
+            id="email"
+            type="email"
+            placeholder="E-Mail-Adresse"
+            autocomplete="email"
+            required>
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Passwort"
+            autocomplete="current-password"
+            required>
+
+          <button type="submit" id="submitButton">
+            Anmelden
+          </button>
+        </form>
+
+        <button class="secondary" id="registerButton">
+          Neues Konto erstellen
+        </button>
+
+        <button class="secondary" id="resetButton">
+          Passwort vergessen?
+        </button>
+
+        <p id="message"></p>
+      </div>
+
+      <div id="dashboard">
+        <h2>Willkommen bei KARVIO! 🐾</h2>
+        <p id="userEmail"></p>
+        <p>Dein persönlicher Fahrzeugbereich wartet auf dich.</p>
+        <button id="logoutButton">Abmelden</button>
+      </div>
+
     </div>
-    <div class="card">
-      <h3>🛠️ Reparaturen</h3>
-      <p>Dokumentiere deine Reparaturen.</p>
+
+    <div class="footer">
+      KARVIO – Für jedes Fahrzeug gemacht.
     </div>
-    <div class="card">
-      <h3>📸 Schäden</h3>
-      <p>Halte Schäden mit Fotos fest.</p>
-    </div>
-    <div class="card">
-      <h3>🐾 KARVIO KI</h3>
-      <p>Unterstützung bei Fragen rund ums Auto.</p>
-    </div>
-  </div>
+
+  </main>
 </section>
-
-<section id="vehicle">
-  <h2>Mein Fahrzeug</h2>
-  <div class="card">
-    <p id="vehicleInfo">Du hast noch kein Fahrzeug hinzugefügt.</p>
-    <button onclick="openModal('carModal')">Fahrzeug hinzufügen / ändern</button>
-  </div>
-</section>
-
-<section id="history">
-  <h2>Meine Fahrzeughistorie</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🔧 Reparatur eintragen</h3>
-      <button onclick="addEntry('Reparatur')">Hinzufügen</button>
-    </div>
-    <div class="card">
-      <h3>⚠️ Schaden dokumentieren</h3>
-      <button onclick="addEntry('Schaden')">Hinzufügen</button>
-    </div>
-    <div class="card">
-      <h3>📅 Wartung eintragen</h3>
-      <button onclick="addEntry('Wartung')">Hinzufügen</button>
-    </div>
-  </div>
-  <h3>Vergangene Einträge</h3>
-  <div id="entries"></div>
-</section>
-
-<!-- Fahrzeugauswahl -->
-<div class="modal" id="carModal">
- <div class="modal-box">
-  <h2>🚗 Dein Fahrzeug hinzufügen</h2>
-  <p>Wie möchtest du dein Auto anmelden?</p>
-
-  <button class="primary" onclick="showChoice('photo')">
-    📸 Auto fotografieren
-  </button>
-  <button class="primary" onclick="showChoice('document')">
-    📄 Fahrzeugschein scannen
-  </button>
-  <button class="primary" onclick="showChoice('manual')">
-    ✏️ Manuell eintragen
-  </button>
-  <div id="choice"></div>
-  <button class="close" onclick="closeModal('carModal')">
-    Schließen
-  </button>
- </div>
-</div>
-
-<!-- Ohne Fahrzeug -->
-<div class="modal" id="skipModal">
- <div class="modal-box">
-  <h2>Kein Problem! 🐾</h2>
-  <p>Ohne Fahrzeugangabe können wir nicht genau wissen, welches Auto du fährst. Deshalb können wir dir möglicherweise nicht alle passenden Wartungen und Services anzeigen.</p>
-  <div class="notice">
-    Du kannst dein Auto jederzeit später hinzufügen.
-  </div>
-  <button class="primary" onclick="closeModal('skipModal')">
-    Trotzdem fortfahren
-  </button>
-  <button class="close" onclick="closeModal('skipModal');openModal('carModal')">
-    Doch Auto hinzufügen
-  </button>
- </div>
-</div>
-
-<footer>
-  <h3>KARVIO <span class="paw">🐾</span></h3>
-  <p>Für jedes Auto gemacht.</p>
-  <p class="small">Dein Auto. Dein Service. Deine Entscheidung.</p>
-</footer>
 
 <script>
-function openModal(id) {
- document.getElementById(id).style.display='flex';
-}
-function closeModal(id) {
- document.getElementById(id).style.display='none';
-}
-
-function showChoice(type) {
- const area=document.getElementById('choice');
-
- if(type==='photo' || type==='document') {
-   const label=type==='photo'?'Foto deines Autos':'Fahrzeugschein';
-   area.innerHTML=`
-    <div class="notice">
-      <b>${label} auswählen</b>
-      <input type="file" accept="${type==='photo'?'image/*':'.jpg,.jpeg,.png,.pdf'}" id="upload">
-      <p class="small">Die automatische KI-Erkennung wird später angebunden. Deine Datei wird in dieser Version nicht hochgeladen oder analysiert.</p>
-    </div>`;
- }
- if(type==='manual') {
-   area.innerHTML=`
-    <h3>Fahrzeugdaten</h3>
-    <input id="brand" placeholder="Automarke">
-    <input id="model" placeholder="Modell">
-    <input id="year" placeholder="Baujahr">
-    <input id="engine" placeholder="Motorisierung (optional)">
-    <select id="fuel">
-      <option value="">Kraftstoff auswählen</option>
-      <option>Benzin</option>
-      <option>Diesel</option>
-      <option>Hybrid</option>
-      <option>Elektro</option>
-      <option>Andere</option>
-    </select>
-    <button class="primary" onclick="saveCar()">Fahrzeug speichern</button>`;
- }
-}
-
-function saveCar() {
- const brand=document.getElementById('brand').value.trim();
- const model=document.getElementById('model').value.trim();
- const year=document.getElementById('year').value.trim();
- const engine=document.getElementById('engine').value.trim();
- const fuel=document.getElementById('fuel').value;
-
- if(!brand || !model) {
-   alert('Bitte Marke und Modell eingeben.');
-   return;
- }
-
- const car={brand,model,year,engine,fuel};
- localStorage.setItem('karvioCar',JSON.stringify(car));
- displayCar();
- closeModal('carModal');
-}
-
-function displayCar() {
- const car=JSON.parse(localStorage.getItem('karvioCar')||'null');
- if(!car)return;
- document.getElementById('vehicleInfo').innerHTML=
-  '<b>'+escapeHTML(car.brand)+' '+escapeHTML(car.model)+'</b><br>'+
-  escapeHTML(car.year||'Baujahr unbekannt')+'<br>'+
-  escapeHTML(car.engine||'Motor nicht angegeben')+'<br>'+
-  escapeHTML(car.fuel||'Kraftstoff nicht angegeben');
-}
-
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function addEntry(type) {
- const description=prompt('Was möchtest du dokumentieren?');
- if(!description || !description.trim())return;
-
- const entries=JSON.parse(localStorage.getItem('karvioEntries')||'[]');
- entries.unshift({
-  type,
-  description:description.trim(),
-  date:new Date().toLocaleDateString('de-DE')
- });
- localStorage.setItem('karvioEntries',JSON.stringify(entries));
- displayEntries();
-}
-
-function displayEntries() {
- const entries=JSON.parse(localStorage.getItem('karvioEntries')||'[]');
- document.getElementById('entries').innerHTML=entries.map(e=>
-  `<p><b>${escapeHTML(e.type)}</b> · ${escapeHTML(e.date)}<br>${escapeHTML(e.description)}</p>`
- ).join('');
-}
-
-const pictures=[
- 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200',
- 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200',
- 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200'
-];
-
-let pictureIndex=0;
-setInterval(()=>{
- const img=document.getElementById('carImage');
- pictureIndex=(pictureIndex+1)%pictures.length;
- img.style.opacity=0;
- setTimeout(()=>{
-  img.src=pictures[pictureIndex];
-  img.onload=()=>img.style.opacity=1;
-  img.onerror=()=>img.style.opacity=1;
- },500);
-},6000);
-
-displayCar();
-displayEntries();
-</script>
-
-</body>
-</html>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
+// SUPABASE VERBINDUNG
 const SUPABASE_URL = "https://obqhuzpnbkebsmcgfkpb.supabase.co";
 const SUPABASE_KEY = "DEIN_PUBLISHABLE_KEY";
 
@@ -400,4 +273,128 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+// BILDERWECHSEL
+const pictures = document.querySelectorAll(".background img");
+let currentPicture = 0;
+
+setInterval(() => {
+  pictures[currentPicture].classList.remove("active");
+  currentPicture = (currentPicture + 1) % pictures.length;
+  pictures[currentPicture].classList.add("active");
+}, 7000);
+
+// ANMELDUNG
+const authForm = document.getElementById("authForm");
+const message = document.getElementById("message");
+const registerButton = document.getElementById("registerButton");
+const resetButton = document.getElementById("resetButton");
+
+let mode = "login";
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+registerButton.addEventListener("click", () => {
+  mode = mode === "login" ? "register" : "login";
+
+  document.getElementById("formTitle").textContent =
+    mode === "register" ? "Konto erstellen" : "Willkommen bei KARVIO";
+
+  document.getElementById("submitButton").textContent =
+    mode === "register" ? "Registrieren" : "Anmelden";
+
+  registerButton.textContent =
+    mode === "register" ? "Zurück zur Anmeldung" : "Neues Konto erstellen";
+
+  showMessage("");
+});
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  showMessage("Bitte warten ...");
+
+  let result;
+
+  if (mode === "register") {
+    result = await supabaseClient.auth.signUp({
+      email,
+      password
+    });
+  } else {
+    result = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+  }
+
+  if (result.error) {
+    showMessage(result.error.message);
+    return;
+  }
+
+  if (mode === "register" && !result.data.session) {
+    showMessage("Bitte bestätige deine E-Mail-Adresse über den Link in deinem Postfach.");
+    return;
+  }
+
+  showMessage("Anmeldung erfolgreich!");
+});
+
+// PASSWORT ZURÜCKSETZEN
+resetButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    showMessage("Bitte gib zuerst deine E-Mail-Adresse ein.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    email,
+    { redirectTo: window.location.origin + window.location.pathname }
+  );
+
+  showMessage(error
+    ? error.message
+    : "Wir haben dir eine E-Mail zum Zurücksetzen geschickt.");
+});
+
+// ANMELDESTATUS
+async function updateLoginStatus(session) {
+  const loggedIn = !!session;
+
+  document.getElementById("authArea").style.display =
+    loggedIn ? "none" : "block";
+
+  document.getElementById("dashboard").style.display =
+    loggedIn ? "block" : "none";
+
+  if (session) {
+    document.getElementById("userEmail").textContent =
+      session.user.email;
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  updateLoginStatus(session);
+});
+
+supabaseClient.auth.getSession().then(({ data }) => {
+  updateLoginStatus(data.session);
+});
+
+// ABMELDEN
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  showMessage(error ? error.message : "Du wurdest abgemeldet.");
+});
 </script>
+
+</body>
+</html>
