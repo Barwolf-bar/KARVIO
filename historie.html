@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KARVIO – Fahrzeughistorie</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 16px 40px;
+      background: #09090d;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header { max-width: 700px; margin: auto; }
+    h1 { margin-bottom: 5px; }
+    h1 span { color: #ed72c5; }
+    .sub { color: #aaa; margin-top: 0; }
+    .panel {
+      max-width: 700px;
+      margin: 22px auto;
+      padding: 18px;
+      background: #15151d;
+      border: 1px solid #39303f;
+      border-radius: 17px;
+      box-shadow: 0 0 18px #b34c9b18;
+    }
+    .entry {
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 12px;
+      background: #20202a;
+      border-left: 3px solid #d86bb8;
+    }
+    .entry h3 { margin: 0 0 8px; }
+    .entry p { margin: 5px 0; color: #ccc; font-size: 14px; }
+    .empty { color: #aaa; line-height: 1.5; }
+    a {
+      display: inline-block;
+      margin: 8px 8px 0 0;
+      padding: 11px 15px;
+      color: white;
+      text-decoration: none;
+      border: 1px solid #a84c91;
+      border-radius: 10px;
+    }
+    a:hover { box-shadow: 0 0 13px #d65dbb88; }
+    button {
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: #302333;
+      color: white;
+      border: 1px solid #a84c91;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KARVIO <span>🐾</span></h1>
+    <p class="sub">Deine Fahrzeughistorie</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Meine Fahrzeuge</h2>
+      <div id="vehicles" class="empty">Fahrzeuge werden geladen …</div>
+      <a href="auto.html">Fahrzeuge verwalten</a>
+    </section>
+
+    <section class="panel">
+      <h2>Reparaturen und Wartungen</h2>
+      <div id="repairs" class="empty">Einträge werden geladen …</div>
+      <a href="reparaturen.html">Reparatur hinzufügen</a>
+    </section>
+
+    <section class="panel">
+      <h2>Unfallnotizen</h2>
+      <div id="accident" class="empty">Noch keine Unfallnotiz gespeichert.</div>
+      <a href="pannenhilfe.html">Pannenhilfe öffnen</a>
+    </section>
+
+    <section class="panel">
+      <a href="dashboard.html">← Zurück zum Dashboard</a>
+    </section>
+  </main>
+
+  <script>
+    function readStorage(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const vehicles = readStorage("karvioVehicles", []);
+    const vehicleBox = document.getElementById("vehicles");
+
+    if (Array.isArray(vehicles) && vehicles.length) {
+      vehicleBox.innerHTML = vehicles.map(v => `
+        <div class="entry">
+          <h3>${safe(v.make || v.brand || "")} ${safe(v.model || "")}</h3>
+          <p>Typ: ${safe(v.type || "Nicht angegeben")}</p>
+          <p>Baujahr: ${safe(v.year || "Nicht angegeben")}</p>
+          <p>Kraftstoff: ${safe(v.fuel || "Nicht angegeben")}</p>
+          <p>Kilometerstand: ${safe(v.km || "Nicht angegeben")}</p>
+        </div>
+      `).join("");
+    } else {
+      vehicleBox.textContent = "Noch keine Fahrzeuge eingetragen.";
+    }
+
+    const repairs = readStorage("karvioRepairs", []);
+    const repairBox = document.getElementById("repairs");
+
+    if (Array.isArray(repairs) && repairs.length) {
+      repairBox.innerHTML = repairs.map(r => `
+        <div class="entry">
+          <h3>${safe(r.title || r.name || "Reparatur / Wartung")}</h3>
+          <p>Datum: ${safe(r.date || "Nicht angegeben")}</p>
+          <p>Kilometerstand: ${safe(r.km || "Nicht angegeben")}</p>
+          <p>Kosten: ${safe(r.cost || "Nicht angegeben")}</p>
+          <p>Werkstatt: ${safe(r.workshop || "Nicht angegeben")}</p>
+          <p>${safe(r.notes || r.description || "")}</p>
+        </div>
+      `).join("");
+    } else {
+      repairBox.textContent = "Noch keine Reparaturen oder Wartungen gespeichert.";
+    }
+
+    const accident = readStorage("karvioLastAccident", null);
+    const accidentBox = document.getElementById("accident");
+
+    if (accident) {
+      accidentBox.textContent =
+        typeof accident === "string" ? accident : JSON.stringify(accident);
+    }
+
+    function safe(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>
