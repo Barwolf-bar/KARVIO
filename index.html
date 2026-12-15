@@ -61,10 +61,7 @@ font-weight:bold;
 margin-top:8px;
 cursor:pointer;
 }
-.secondary{
-background:#252530;
-border:1px solid #444;
-}
+button:disabled{opacity:.6;cursor:wait}
 .switch{
 text-align:center;
 color:#bbb;
@@ -87,6 +84,7 @@ text-align:center;
 margin-top:15px;
 font-size:14px;
 color:#e77bd8;
+overflow-wrap:anywhere;
 }
 .hidden{display:none}
 footer{
@@ -107,49 +105,51 @@ margin-top:22px;
 <div class="panel" id="loginPanel">
 <h2>Willkommen zurück</h2>
 
-<input id="loginEmail" type="email" placeholder="E-Mail-Adresse">
-<input id="loginPassword" type="password" placeholder="Passwort">
+<input id="loginEmail" type="email" placeholder="E-Mail-Adresse" autocomplete="email">
+<input id="loginPassword" type="password" placeholder="Passwort" autocomplete="current-password">
 
-<button onclick="login()">Anmelden</button>
+<button id="loginButton" type="button" onclick="login()">Anmelden</button>
 
-<a class="forgot" onclick="resetPassword()">Passwort vergessen?</a>
+<a class="forgot" href="#" onclick="resetPassword();return false;">Passwort vergessen?</a>
 
 <div class="switch">
 Noch kein Konto?
-<a onclick="showRegister()">Jetzt registrieren</a>
+<a href="#" onclick="showRegister();return false;">Jetzt registrieren</a>
 </div>
 </div>
 
 <div class="panel hidden" id="registerPanel">
 <h2>Konto erstellen</h2>
 
-<input id="registerEmail" type="email" placeholder="E-Mail-Adresse">
-<input id="registerPassword" type="password" placeholder="Passwort (mind. 8 Zeichen)">
+<input id="registerEmail" type="email" placeholder="E-Mail-Adresse" autocomplete="email">
+<input id="registerPassword" type="password" placeholder="Passwort (mind. 8 Zeichen)" autocomplete="new-password">
 
-<button onclick="register()">Konto erstellen</button>
+<button id="registerButton" type="button" onclick="register()">Konto erstellen</button>
 
 <div class="switch">
 Schon registriert?
-<a onclick="showLogin()">Zur Anmeldung</a>
+<a href="#" onclick="showLogin();return false;">Zur Anmeldung</a>
 </div>
 </div>
 
-<p id="message"></p>
+<p id="message" role="status" aria-live="polite"></p>
 
 <footer>© 2026 KARVIO · Alle Rechte vorbehalten</footer>
 </div>
 
 <script>
-const SUPABASE_URL = "https://obqhuzpnbkebsmcgfkpb.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_bMrwktGoGkTDo0GwOk9fdQ_j8VFtpbi";
+const SUPABASE_URL = "https://obqhuzpnbkebsmcgfkpb.supabase.co";
+const SUPABASE_KEY = "DEIN_BISHERIGER_PUBLISHABLE_KEY";
 
-const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+let supabaseClient = null;
 
 function showMessage(text){
 document.getElementById("message").textContent=text;
+}
+
+function setLoading(buttonId,loading){
+const button=document.getElementById(buttonId);
+button.disabled=loading;
 }
 
 function showRegister(){
@@ -165,6 +165,11 @@ showMessage("");
 }
 
 async function register(){
+if(!supabaseClient){
+showMessage("Verbindung nicht verfügbar. Bitte lade die Seite neu.");
+return;
+}
+
 const email=document.getElementById("registerEmail").value.trim();
 const password=document.getElementById("registerPassword").value;
 
@@ -173,6 +178,10 @@ showMessage("Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
 return;
 }
 
+setLoading("registerButton",true);
+showMessage("Konto wird erstellt …");
+
+try{
 const {error}=await supabaseClient.auth.signUp({email,password});
 
 if(error){
@@ -180,9 +189,19 @@ showMessage(error.message);
 }else{
 showMessage("Bitte prüfe deine E-Mails und bestätige deine Anmeldung.");
 }
+}catch(error){
+showMessage("Verbindungsfehler. Bitte versuche es erneut.");
+}finally{
+setLoading("registerButton",false);
+}
 }
 
 async function login(){
+if(!supabaseClient){
+showMessage("Verbindung nicht verfügbar. Bitte lade die Seite neu.");
+return;
+}
+
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
 
@@ -191,6 +210,10 @@ showMessage("Bitte E-Mail und Passwort eingeben.");
 return;
 }
 
+setLoading("loginButton",true);
+showMessage("Anmeldung läuft …");
+
+try{
 const {error}=await supabaseClient.auth.signInWithPassword({
 email,password
 });
@@ -200,9 +223,19 @@ showMessage(error.message);
 }else{
 window.location.href="dashboard.html";
 }
+}catch(error){
+showMessage("Verbindungsfehler. Bitte versuche es erneut.");
+}finally{
+setLoading("loginButton",false);
+}
 }
 
 async function resetPassword(){
+if(!supabaseClient){
+showMessage("Verbindung nicht verfügbar.");
+return;
+}
+
 const email=document.getElementById("loginEmail").value.trim();
 
 if(!email){
@@ -210,14 +243,35 @@ showMessage("Bitte zuerst deine E-Mail-Adresse eingeben.");
 return;
 }
 
+try{
 const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
 redirectTo:window.location.origin
 });
 
 showMessage(error ? error.message : "Wir haben dir eine E-Mail geschickt.");
+}catch(error){
+showMessage("Passwort zurücksetzen momentan nicht möglich.");
+}
 }
 
-supabaseClient.auth.getSession().then(({data})=>{
+window.addEventListener("load",async()=>{
+if(!window.supabase){
+showMessage("Supabase konnte nicht geladen werden. Bitte Internetverbindung prüfen.");
+return;
+}
+
+supabaseClient=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const {data,error}=await supabaseClient.auth.getSession();
+
+if(error){
+showMessage("Anmeldung konnte nicht geprüft werden.");
+return;
+}
+
 if(data.session){
 window.location.href="dashboard.html";
 }
