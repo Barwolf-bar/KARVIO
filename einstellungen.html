@@ -117,8 +117,8 @@ const saved=localStorage.getItem("karvioTheme");
 if(saved && themes[saved])setTheme(saved);
 
 function logout(){
-const url="https://obqhuzpnbkebsmcgfkpb.supabase.co";
-const key="DEIN_BISHERIGER_PUBLISHABLE_KEY";
+const url="https://obqhuzpnbkebsmcgfkpb.supabase.co/rest/v1/";
+const key="sb_publishable_bMrwktGoGkTDo0GwOk9fdQ_j8VFtpbi";
 if(!window.supabase){
 location.href="index.html";
 return;
